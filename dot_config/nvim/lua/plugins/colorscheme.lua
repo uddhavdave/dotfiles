@@ -16,6 +16,15 @@ return {
     opts = {
       flavour = "mocha",
       transparent_background = true,
+      -- surface1 (#45475a) vanishes on Ghostty's blurred transparent bg
+      custom_highlights = function(colors)
+        return {
+          LineNr = { fg = colors.overlay2, style = { "bold" } },
+          LineNrAbove = { fg = colors.overlay2, style = { "bold" } },
+          LineNrBelow = { fg = colors.overlay2, style = { "bold" } },
+          CursorLineNr = { fg = colors.yellow, style = { "bold" } },
+        }
+      end,
       integrations = {
         aerial = true,
         alpha = true,
