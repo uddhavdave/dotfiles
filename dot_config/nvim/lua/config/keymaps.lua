@@ -16,3 +16,39 @@ vim.keymap.set("v", "<leader>yr", function()
   vim.fn.setreg("+", ref)
   print("Copied reference: " .. ref)
 end, { desc = "Copy code range reference" })
+
+if vim.env.HERDR_PANE_ID and vim.env.HERDR_PANE_ID ~= "" then
+  local function navigate(wincmd, direction)
+    local previous_window = vim.api.nvim_get_current_win()
+    vim.cmd("wincmd " .. wincmd)
+    if vim.api.nvim_get_current_win() ~= previous_window then
+      return
+    end
+
+    local herdr = vim.env.HERDR_BIN_PATH
+    if not herdr or herdr == "" then
+      herdr = "herdr"
+    end
+
+    vim.fn.system({
+      herdr,
+      "pane",
+      "focus",
+      "--direction",
+      direction,
+      "--pane",
+      vim.env.HERDR_PANE_ID,
+    })
+  end
+
+  local function map(lhs, wincmd, direction, description)
+    vim.keymap.set("n", lhs, function()
+      navigate(wincmd, direction)
+    end, { silent = true, noremap = true, desc = description })
+  end
+
+  map("<C-h>", "h", "left", "Navigate left (vim/herdr)")
+  map("<C-j>", "j", "down", "Navigate down (vim/herdr)")
+  map("<C-k>", "k", "up", "Navigate up (vim/herdr)")
+  map("<C-l>", "l", "right", "Navigate right (vim/herdr)")
+end

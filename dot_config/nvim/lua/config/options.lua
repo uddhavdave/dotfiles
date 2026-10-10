@@ -28,3 +28,9 @@ if vim.fn.filereadable("/.dockerenv") == 1 then
   end)
 end
 vim.opt.clipboard = "unnamedplus"
+
+vim.diagnostic.config({
+  underline = {
+    severity = { min = vim.diagnostic.severity.WARN },
+  },
+})

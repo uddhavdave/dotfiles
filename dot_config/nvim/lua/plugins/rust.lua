@@ -10,19 +10,15 @@ return {
     config = function()
       vim.g.rustaceanvim = {
         dap = {
-          adapter = "codelldb",
           autoload_configurations = true,
           load_rust_types = true,
         },
         server = {
+          -- Off by default; start per-session with :RustAnalyzer start (<leader>ra)
+          auto_attach = false,
+          cmd = { vim.fn.expand("~/.cargo/bin/rust-analyzer") },
           settings = {
             ["rust-analyzer"] = {
-              cargo = {
-                allFeatures = true,
-              },
-              check = {
-                command = "clippy",
-              },
               completion = {
                 postfix = {
                   enable = false,
@@ -32,9 +28,6 @@ return {
                 experimental = {
                   enable = false,
                 },
-              },
-              hover = {
-                enable = false,
               },
               lens = {
                 enable = true,
@@ -53,6 +46,7 @@ return {
       }
     end,
     keys = {
+      { "<leader>ra", "<cmd>RustAnalyzer start<cr>", desc = "Rust Analyzer Start", ft = "rust" },
       { "<leader>rr", "<cmd>RustLsp runnables<cr>", desc = "Rust Runnables", ft = "rust" },
       { "<leader>rd", "<cmd>RustLsp debuggables<cr>", desc = "Rust Debuggables", ft = "rust" },
       { "<leader>rt", "<cmd>RustLsp testables<cr>", desc = "Rust Testables", ft = "rust" },
@@ -67,7 +61,6 @@ return {
     "mason-org/mason.nvim",
     opts = {
       ensure_installed = {
-        "rust-analyzer",
         "codelldb",
       },
     },

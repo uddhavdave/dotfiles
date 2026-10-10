@@ -7,6 +7,23 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "diff_view_style": "split",
+  "edit_predictions": {
+    "provider": "zed"
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "tree_view": true,
+    "dock": "left"
+  },
   "telemetry": {
     "diagnostics": true,
     "metrics": true
@@ -19,23 +36,23 @@
   "base_keymap": "VSCode",
   "buffer_font_family": "Menlo",
   "agent": {
-    "play_sound_when_agent_done": true,
+    "dock": "right",
+    "play_sound_when_agent_done": "always",
     "default_model": {
-      "provider": "openai",
-      "model": "gpt-4o"
+      "effort": "xhigh",
+      "enable_thinking": true,
+      "provider": "openai-subscribed",
+      "model": "gpt-5.6-sol"
     }
-  },
-  "features": {
-    "edit_prediction_provider": "zed"
   },
   "ui_font_size": 16,
   "buffer_font_size": 16,
   "theme": {
     "mode": "system",
-    "light": "Gruvbox Light",
-    "dark": "Gruvbox Dark"
+    "light": "One Light",
+    "dark": "One Dark"
   },
-  "vim_mode": false,
+  "vim_mode": true,
   "vim": {
     "use_system_clipboard": "always",
     "use_multiline_find": true
@@ -48,6 +65,11 @@
   },
   "lsp": {
     "rust-analyzer": {
+      "binary": {
+        "env": {
+          "CARGO_TARGET_DIR": "/Users/uddhav/.cargo/shared-target"
+        }
+      },
       "initialization_options": {
         "completion": {
           "snippets": {

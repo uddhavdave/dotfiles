@@ -1,6 +1,8 @@
 return {
   {
     "swaits/zellij-nav.nvim",
+    -- Herdr owns these same Ctrl+h/j/k/l mappings when Neovim runs in a Herdr pane.
+    enabled = not (vim.env.HERDR_PANE_ID and vim.env.HERDR_PANE_ID ~= ""),
     lazy = true,
     event = "VeryLazy",
     keys = function()
