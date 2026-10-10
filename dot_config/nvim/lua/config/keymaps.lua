@@ -51,4 +51,10 @@ if vim.env.HERDR_PANE_ID and vim.env.HERDR_PANE_ID ~= "" then
   map("<C-j>", "j", "down", "Navigate down (vim/herdr)")
   map("<C-k>", "k", "up", "Navigate up (vim/herdr)")
   map("<C-l>", "l", "right", "Navigate right (vim/herdr)")
+elseif not (vim.env.ZELLIJ and vim.env.ZELLIJ ~= "") then
+  -- No multiplexer owns these chords. Plain window moves; never call zellij.
+  vim.keymap.set("n", "<C-h>", "<C-w>h", { silent = true, desc = "navigate left" })
+  vim.keymap.set("n", "<C-j>", "<C-w>j", { silent = true, desc = "navigate down" })
+  vim.keymap.set("n", "<C-k>", "<C-w>k", { silent = true, desc = "navigate up" })
+  vim.keymap.set("n", "<C-l>", "<C-w>l", { silent = true, desc = "navigate right" })
 end
