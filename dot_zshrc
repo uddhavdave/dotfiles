@@ -63,7 +63,8 @@ ZSH_THEME="gentoo" # set by `omz`
 # HIST_STAMPS="mm/dd/yyyy"
 
 # Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
+# Kept outside ~/.oh-my-zsh: chezmoi manages both as git-repo externals and rejects nesting one in the other.
+ZSH_CUSTOM="$HOME/.oh-my-zsh-custom"
 
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
