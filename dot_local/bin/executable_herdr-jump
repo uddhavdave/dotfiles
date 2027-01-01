@@ -1,0 +1,61 @@
+#!/bin/bash
+# Fuzzy-jump to any herdr agent across workspaces and tabs. (popup keybinding)
+# Agents needing attention sort first (blocked, done, working, idle); the focused one sorts last.
+#
+# Usage:
+#   herdr-jump         pick an agent and focus it
+#   herdr-jump rows    print the picker rows (used by fzf reload)
+set -Eeuo pipefail
+
+SELF=$(readlink -f "${BASH_SOURCE[0]}")
+
+# Row: pane_id <TAB> tab_id <TAB> visible text. fzf shows fields 3.. only.
+rows() {
+    herdr api snapshot | jq -r '
+        def c($code): "\u001b[\($code)m" + . + "\u001b[0m";
+        def pad($n): . + (" " * ($n - length));
+        .result.snapshot as $s
+        | ($s.workspaces | map({key: .workspace_id, value: .}) | from_entries) as $ws
+        | ($s.tabs | map({key: .tab_id, value: .}) | from_entries) as $tabs
+        | {blocked: 0, done: 1, working: 2, idle: 3, unknown: 4} as $rank
+        | {blocked: ("◉" | c("31")), done: ("●" | c("32")), working: ("◐" | c("33")),
+           idle: ("✓" | c("2")), unknown: ("○" | c("2"))} as $glyph
+        | $s.agents
+        | map(. + {ws: $ws[.workspace_id], tab: $tabs[.tab_id]})
+        | (map(.ws.label | length) | max // 0) as $w
+        | sort_by([.pane_id == $s.focused_pane_id, $rank[.agent_status] // 5, .ws.number, .tab.number])
+        | .[]
+        | (.cwd // "" | split("/") | last) as $dir
+        # Drop agent title chrome: omp "π > " / "π ⠙ ", spinners, icons.
+        | (.terminal_title_stripped // "" | sub("^π\\s+\\S+\\s+"; "") | sub("^[^\\p{L}\\p{N}]+"; "")) as $title
+        | [.pane_id, .tab_id,
+           ($glyph[.agent_status] // $glyph.unknown),
+           (.ws.label | pad($w) | c("34")),
+           (if $title == "" then $dir else $title end),
+           ("\(.agent) · \($dir)" | c("2"))]
+        | @tsv'
+}
+
+pick() {
+    # Popups close when the command exits; keep errors on screen until acknowledged.
+    trap '[ "$BASH_SUBSHELL" -gt 0 ] || { echo; read -rsn1 -p "Press any key to close "; }' ERR
+    local list choice pane tab
+    list=$(rows)
+    [ -n "$list" ] || { echo "no agents running" >&2; false; }
+    choice=$(fzf <<<"$list" --ansi --delimiter '\t' --with-nth 3.. --tiebreak index \
+        --prompt 'agent> ' \
+        --header 'enter: jump · ctrl-r: refresh · ctrl-o: preview · ◉ blocked ● done ◐ working ✓ idle' \
+        --preview 'herdr pane read {1} --source visible --lines "$FZF_PREVIEW_LINES" --ansi' \
+        --preview-window 'down,55%,border-top' \
+        --bind "ctrl-r:reload('$SELF' rows)" \
+        --bind 'ctrl-o:toggle-preview') || return 0
+    IFS=$'\t' read -r pane tab _ <<<"$choice"
+    herdr tab focus "$tab" >/dev/null
+    herdr agent focus "$pane" >/dev/null
+}
+
+case "${1:-}" in
+    "") pick ;;
+    rows) rows ;;
+    *) echo "Usage: $(basename "$0") [rows]" >&2; exit 1 ;;
+esac

@@ -2,6 +2,16 @@ onboarding = false
 
 ui.prompt_new_tab_name = false
 
+# Agent Usage plugin (usagebar): provider limit + context per agent row.
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  ["state_icon", "$title"],
+  ["$provider", "$limit"],
+  ["$cache_high", { token = "$cache_mid", fg = "#e0af68" }, { token = "$cache_low", fg = "#f7768e" }],
+  ["$context"],
+]
+
 [ui.toast]
 delivery = "terminal"
 
@@ -77,6 +87,15 @@ enabled = false
 name = "gruvbox"
 auto_switch = false
 
+# Fuzzy-jump to any agent across workspaces (~/.local/bin/herdr-jump).
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "~/.local/bin/herdr-jump"
+description = "jump to agent"
+width = "80%"
+height = "80%"
+
 # o2o agents (claude-agent-docker/herdr/o2o-herdr)
 [[keys.command]]
 key = "prefix+shift+o"
@@ -101,3 +120,25 @@ command = "~/.local/bin/o2o-herdr close"
 description = "o2o: close / stop / delete workspace"
 width = "80%"
 height = "60%"
+
+# Diffs of every repo in the focused pane's o2 workspace (~/.local/bin/o2lg).
+[[keys.command]]
+key = "prefix+d"
+type = "popup"
+command = "~/.local/bin/o2lg"
+description = "o2lg: workspace diffs + lazygit"
+width = "95%"
+height = "95%"
+
+# Agent Usage plugin (usagebar).
+[[keys.command]]
+key = "ctrl+shift+u"
+type = "plugin_action"
+command = "usagebar.open-limits"
+description = "Agent Usage: open limits pane"
+
+[[keys.command]]
+key = "ctrl+shift+m"
+type = "plugin_action"
+command = "usagebar.refresh"
+description = "Agent Usage: refresh sidebar meters"

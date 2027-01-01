@@ -1,0 +1,268 @@
+#!/usr/bin/env bash
+# o2lg: review every repo of an o2 worktree workspace.
+#
+# An o2 workspace (~/projects/o2worktrees/<branch>) is a plain directory whose
+# children are git worktrees: openobserve, o2-enterprise, o2-sre-agent, designs.
+#
+#   o2lg [dir]         Dashboard: one row per repo, delta preview of its diff.
+#                        enter   lazygit on the repo (q returns here)
+#                        ctrl-a  every repo's diff in one pager (n/N jump between files/hunks)
+#                        ctrl-s  toggle scope (branch/wip)    ctrl-r  refresh
+#                        ctrl-d/ctrl-u  scroll the preview
+#   o2lg diff [dir]    Every repo's diff as one stream, paths prefixed with the repo.
+#   o2lg status [dir]  One summary line per repo.
+#
+# dir defaults to the current directory. It may be the workspace, any path inside
+# one of its repos, or the directory holding the workspaces (asks which one).
+#
+# Scope (O2LG_SCOPE), both include untracked files:
+#   branch  merge-base with origin's default branch -> working tree (default)
+#   wip     HEAD -> working tree
+set -euo pipefail
+
+self=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")
+
+die() {
+    printf 'o2lg: %s\n' "$*" >&2
+    exit 1
+}
+
+need() {
+    local c
+    for c in "$@"; do
+        command -v "$c" >/dev/null || die "$c is not installed"
+    done
+}
+
+usage() {
+    awk 'NR > 1 && !/^#/ { exit } NR > 1 { sub(/^# ?/, ""); print }' "$self"
+}
+
+# Names of the direct child repos of $1, one per line.
+repos_in() {
+    local g
+    for g in "$1"/*/.git; do
+        [ -e "$g" ] && basename "$(dirname "$g")"
+    done
+    return 0
+}
+
+# Names of the children of $1 that are workspaces.
+workspaces_in() {
+    local w
+    for w in "$1"/*/; do
+        w=${w%/}
+        [ -n "$(repos_in "$w")" ] && basename "$w"
+    done
+    return 0
+}
+
+# Climb out of any repo that contains $1; the first non-repo directory is the candidate root.
+climb() {
+    local d top
+    d=$(cd "${1:-.}" && pwd -P) || die "no such directory: ${1:-.}"
+    while top=$(git -C "$d" rev-parse --show-toplevel 2>/dev/null); do
+        d=$(dirname "$top")
+    done
+    printf '%s\n' "$d"
+}
+
+# Workspace root for $1. $2 = interactive lets the user pick from a directory of workspaces.
+workspace_root() {
+    local d ws
+    d=$(climb "$1")
+    if [ -n "$(repos_in "$d")" ]; then
+        printf '%s\n' "$d"
+        return
+    fi
+    [ -n "$(workspaces_in "$d")" ] || die "$d is not a workspace: no child git repos"
+    [ "${2:-}" = interactive ] || die "$d holds workspaces; pass one of them"
+    ws=$(workspaces_in "$d" | fzf --prompt 'workspace> ' --header "$d" --layout reverse) || exit 0
+    printf '%s/%s\n' "$d" "$ws"
+}
+
+# origin's default branch, falling back to common names; empty if none exists.
+base_ref() {
+    local ref c
+    if ref=$(git -C "$1" symbolic-ref -q --short refs/remotes/origin/HEAD); then
+        printf '%s\n' "$ref"
+        return
+    fi
+    for c in origin/main origin/master main master; do
+        if git -C "$1" rev-parse -q --verify "$c^{commit}" >/dev/null; then
+            printf '%s\n' "$c"
+            return
+        fi
+    done
+}
+
+# Revision that repo $1's working tree is compared against for scope $2.
+from_rev() {
+    local base mb
+    if [ "$2" = branch ] && base=$(base_ref "$1") && [ -n "$base" ] &&
+        mb=$(git -C "$1" merge-base HEAD "$base" 2>/dev/null); then
+        printf '%s\n' "$mb"
+    else
+        printf 'HEAD\n'
+    fi
+}
+
+# Raw diff of repo $2 in workspace $1 for scope $3, untracked files included.
+# $4 = prefix puts the repo name in front of every path.
+repo_diff() {
+    local p="$1/$2" from f
+    local -a opts=(--no-color --no-ext-diff)
+    [ "${4:-}" = prefix ] && opts+=(--src-prefix="a/$2/" --dst-prefix="b/$2/")
+    from=$(from_rev "$p" "$3")
+    git -C "$p" diff "${opts[@]}" "$from" --
+    git -C "$p" ls-files -z --others --exclude-standard |
+        while IFS= read -r -d '' f; do
+            # --no-index exits 1 when the files differ, which they always do here.
+            git -C "$p" diff --no-index "${opts[@]}" -- /dev/null "$f" || [ $? -eq 1 ]
+        done
+}
+
+all_diff() {
+    local r
+    for r in $(repos_in "$1"); do
+        repo_diff "$1" "$r" "$2" prefix
+    done
+}
+
+# "name<TAB>branch<TAB>summary" for repo $2 of workspace $1 under scope $3.
+repo_fields() {
+    local p="$1/$2" branch base from stat ab files=0 ins=0 del=0 untracked dirty
+    local re_files='([0-9]+) files? changed' re_ins='([0-9]+) insertions?' re_del='([0-9]+) deletions?'
+    local g=$'\033[32m' r=$'\033[31m' y=$'\033[33m' m=$'\033[35m' d=$'\033[2m' o=$'\033[0m' out=''
+
+    branch=$(git -C "$p" branch --show-current)
+    [ -n "$branch" ] || branch="($(git -C "$p" rev-parse --short HEAD))"
+
+    base=$(base_ref "$p")
+    if [ -n "$base" ]; then
+        ab=$(git -C "$p" rev-list --left-right --count "$base...HEAD")
+        out="${g}↑${ab##*[[:space:]]}${o} ${y}↓${ab%%[[:space:]]*}${o} ${d}${base}${o}"
+    else
+        out="${d}no base branch${o}"
+    fi
+
+    from=$(from_rev "$p" "$3")
+    stat=$(git -C "$p" diff --shortstat "$from" --)
+    [[ $stat =~ $re_files ]] && files=${BASH_REMATCH[1]}
+    [[ $stat =~ $re_ins ]] && ins=${BASH_REMATCH[1]}
+    [[ $stat =~ $re_del ]] && del=${BASH_REMATCH[1]}
+    untracked=$(git -C "$p" ls-files --others --exclude-standard | wc -l | tr -d ' ')
+    dirty=$(git -C "$p" status --porcelain --untracked-files=no | wc -l | tr -d ' ')
+
+    if [ "$files" -eq 0 ] && [ "$untracked" -eq 0 ]; then
+        out="$out  ${d}no changes${o}"
+    else
+        [ "$files" -eq 1 ] && out="$out  1 file ${g}+$ins${o} ${r}-$del${o}"
+        [ "$files" -gt 1 ] && out="$out  $files files ${g}+$ins${o} ${r}-$del${o}"
+        [ "$untracked" -gt 0 ] && out="$out  ${g}$untracked untracked${o}"
+    fi
+    [ "$dirty" -gt 0 ] && out="$out  ${m}●$dirty uncommitted${o}"
+    printf '%s\t%s\t%s\n' "$2" "$branch" "$out"
+}
+
+# One aligned row per repo; the first tab-separated field is the bare repo name.
+# Repos are summarized in parallel; the numbered files keep their order.
+rows() {
+    local tmp r i=0
+    tmp=$(mktemp -d)
+    for r in $(repos_in "$1"); do
+        repo_fields "$1" "$r" "$2" >"$tmp/$(printf '%03d' "$i")" &
+        i=$((i + 1))
+    done
+    wait
+    cat "$tmp"/* | awk -F'\t' '
+        { n[NR] = $1; b[NR] = $2; s[NR] = $3
+          if (length($1) > nw) nw = length($1)
+          if (length($2) > bw) bw = length($2) }
+        END { fmt = "%s\t\033[1m%-" nw "s\033[0m  \033[36m%-" bw "s\033[0m  %s\n"
+              for (i = 1; i <= NR; i++) printf fmt, n[i], n[i], b[i], s[i] }'
+    rm -rf "$tmp"
+}
+
+# Dashboard preview: what the diff is against, a stat, then the delta-rendered diff.
+preview() {
+    local p="$1/$2" scope=$3 width=${FZF_PREVIEW_COLUMNS:-120} from against diff
+    from=$(from_rev "$p" "$scope")
+    if [ "$from" = HEAD ]; then
+        against="HEAD"
+    else
+        against="merge-base with $(base_ref "$p") ($(git -C "$p" rev-parse --short "$from"))"
+    fi
+    printf '\033[1m%s\033[0m: working tree vs %s\n\n' "$2" "$against"
+    diff=$(repo_diff "$1" "$2" "$scope")
+    if [ -z "$diff" ]; then
+        printf 'no changes\n'
+        return
+    fi
+    git -C "$p" -c color.ui=always diff --stat="$width" "$from" --
+    git -C "$p" ls-files --others --exclude-standard | sed 's/^/ untracked: /'
+    printf '\n'
+    printf '%s\n' "$diff" | delta --dark --paging=never --line-numbers --width="$width"
+}
+
+show_all_diff() {
+    local diff
+    diff=$(all_diff "$1" "$2")
+    if [ -z "$diff" ]; then
+        printf 'o2lg: no changes in %s (scope: %s)\n' "$1" "$2" >&2
+        return
+    fi
+    if [ -t 1 ]; then
+        printf '%s\n' "$diff" | delta --dark --paging=always --navigate --line-numbers
+    else
+        printf '%s\n' "$diff"
+    fi
+}
+
+dashboard() {
+    export O2LG_ROOT=$1 O2LG_SELF=$self
+    local scope='"${FZF_PROMPT%> }"'
+    local reload="reload(\"\$O2LG_SELF\" _rows \"\$O2LG_ROOT\" $scope)+refresh-preview"
+    # The preview takes every line the list does not need: rows, prompt, info,
+    # 2 header lines and the preview border.
+    local list_lines=$(($(repos_in "$1" | wc -l) + 5))
+    rows "$1" "$2" | fzf --ansi --with-shell 'bash -c' \
+        --delimiter '\t' --with-nth 2.. --no-sort --layout reverse \
+        --prompt "$2> " \
+        --header "$1"$'\n''enter lazygit · ctrl-a all diffs · ctrl-s branch/wip · ctrl-r refresh · ctrl-d/u scroll' \
+        --preview "\"\$O2LG_SELF\" _preview \"\$O2LG_ROOT\" {1} $scope" \
+        --preview-window 'down,80%,border-top' \
+        --bind "start,resize:transform:echo \"change-preview-window(down,\$((FZF_LINES - $list_lines)),border-top)\"" \
+        --bind "enter:execute(lazygit -p \"\$O2LG_ROOT\"/{1})+$reload" \
+        --bind "ctrl-a:execute(O2LG_SCOPE=$scope \"\$O2LG_SELF\" diff \"\$O2LG_ROOT\")" \
+        --bind 'ctrl-s:transform:[ "$FZF_PROMPT" = "branch> " ] && s=wip || s=branch; echo "change-prompt($s> )+reload(\"\$O2LG_SELF\" _rows \"\$O2LG_ROOT\" $s)+refresh-preview"' \
+        --bind "ctrl-r:$reload" \
+        --bind 'ctrl-d:preview-half-page-down,ctrl-u:preview-half-page-up'
+}
+
+scope=${O2LG_SCOPE:-branch}
+case $scope in
+    branch | wip) ;;
+    *) die "O2LG_SCOPE must be branch or wip, not '$scope'" ;;
+esac
+
+case ${1:-} in
+    -h | --help) usage ;;
+    diff)
+        need delta
+        root=$(workspace_root "${2:-.}")
+        show_all_diff "$root" "$scope"
+        ;;
+    status)
+        root=$(workspace_root "${2:-.}")
+        rows "$root" "$scope" | cut -f2-
+        ;;
+    _rows) rows "$2" "$3" ;;
+    _preview) preview "$2" "$3" "$4" ;;
+    *)
+        need fzf delta lazygit
+        root=$(workspace_root "${1:-.}" interactive)
+        [ -n "$root" ] || exit 0
+        dashboard "$root" "$scope"
+        ;;
+esac

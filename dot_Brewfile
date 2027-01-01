@@ -1,0 +1,194 @@
+tap "datadog/lapdog", trusted: true
+tap "ejoffe/tap"
+tap "kitlangton/tap"
+tap "nats-io/nats-tools"
+tap "shaharia-lab/tap"
+# Asciicast to GIF converter
+brew "agg"
+# Plugin manager for zsh, inspired by oh-my-zsh and vundle
+brew "antigen"
+# GitOps Continuous Delivery for Kubernetes
+brew "argocd"
+# Record and share terminal sessions
+brew "asciinema"
+# Collection of portable C++ source libraries
+brew "boost"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
+# Cross-platform make
+brew "cmake"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Diff that understands syntax
+brew "difftastic"
+# Simple command-line tool for creating clusters on Amazon EKS
+brew "eksctl"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
+# Git extension for versioning large files
+brew "git-lfs"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Kubernetes package manager
+brew "helm", link: false
+# Kubernetes package manager
+brew "helm@3", link: true
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Kubernetes CLI To Manage Your Clusters In Style!
+brew "k9s"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Next-gen compiler infrastructure
+brew "llvm"
+# Mac App Store command-line interface
+brew "mas"
+# Run a Kubernetes cluster locally
+brew "minikube"
+# Deep clean and optimize your Mac
+brew "mole"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Platform built on V8 to build network applications
+brew "node@18"
+# Manage multiple Node.js versions
+brew "nvm"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# AI coding agent, built for the terminal
+brew "opencode"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# Object-relational database system
+brew "postgresql@17"
+# Protocol buffers (Google's data interchange format)
+brew "protobuf"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.11"
+# Experimental Rust compiler front-end for IDEs
+brew "rust-analyzer"
+# CLI sampling profiler
+brew "samply"
+# Terminal multiplexer
+brew "tmux"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Executes a program periodically, showing output fullscreen
+brew "watch"
+# Internet file retriever
+brew "wget"
+# Port of OpenAI's Whisper model in C/C++
+brew "whisper.cpp"
+# Pluggable terminal workspace, with terminal multiplexer as the base feature
+brew "zellij"
+# Local LLM Observability dev tool — wraps dd-apm-test-agent
+brew "datadog/lapdog/lapdog"
+# Stacked Pull Requests on GitHub
+brew "ejoffe/tap/spr", trusted: true
+# NATS utility
+brew "nats-io/nats-tools/nats", trusted: true
+# On-device voice dictation
+cask "anomaly-hex"
+# Cross platform SQL editor and database management app
+cask "beekeeper-studio"
+# Display management tool
+cask "betterdisplay"
+# Utility that prevents the system from going to sleep
+cask "caffeine"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# Free app that makes your Internet safer
+cask "cloudflare-warp"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Virtual monitor for screen sharing
+cask "deskpad"
+# Voice and text chat software
+cask "discord"
+# Screenshot software with built-in annotation tools
+cask "flameshot"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Cursor (cask renamed to Grok Build)
+cask "grok-build-app"
+# CLI HTTP and GraphQL Client
+cask "inso"
+# HTTP and GraphQL Client
+cask "insomnia"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
+# Open-source screen recorder built with web technology
+cask "kap"
+# Customise mouse behavior
+cask "linearmouse"
+# Software for Logitech devices
+cask "logi-options+"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# Get up and running with large language models locally
+cask "ollama-app"
+# Local-first, agent-native design tool
+cask "open-design"
+# Screen recorder and demo video editor
+cask "openscreen"
+# Replacement for Docker Desktop
+cask "orbstack"
+# Self-hosted daemon for AI coding agents
+cask "paseo"
+# Move and resize windows using keyboard shortcuts or snap areas
+cask "rectangle"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
+# Screen recorder and editor
+cask "screen-studio"
+# Computer-use agent that runs on local models
+cask "skyfall"
+# Team communication and collaboration software
+cask "slack"
+# System monitor for the menu bar
+cask "stats"
+# To-do & task list manager
+cask "ticktick"
+# Web browser with built-in email client focusing on customization and control
+cask "vivaldi"
+# Multimedia player
+cask "vlc"
+# Multiplayer code editor
+cask "zed"
+# Gecko based web browser
+cask "zen"
+# Video communication and virtual meeting platform
+cask "zoom"
+# HuionTablet has no cask: install the driver from https://www.huion.com/download/
+mas "Numbers Creator Studio", id: 361304891
+cargo "cargo-audit"
+cargo "cargo-sweep"
+cargo "sea-orm-cli"
+uv "datanomy"
+uv "harbor"
+uv "trafilatura"
+npm "@mermaid-js/mermaid-cli"
+npm "cline"
+npm "corepack"
+npm "koh-cli"
+npm "mcp-insomnia"
+npm "neon"
+npm "penecho"

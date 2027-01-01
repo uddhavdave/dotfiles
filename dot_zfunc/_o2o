@@ -1,0 +1,7 @@
+#compdef o2o
+
+_o2o() {
+  eval $(env _TYPER_COMPLETE_ARGS="${words[1,$CURRENT]}" _O2_ORCH_COMPLETE=complete_zsh /Users/uddhav/playground/claude-agent-docker/orchestrator/o2-orchestrate)
+}
+
+_o2o "$@"

@@ -1,0 +1,29 @@
+# lazygit config. macOS looks in ~/Library/Application Support/lazygit, which is a
+# symlink to this directory.
+gui:
+  nerdFontsVersion: "3"
+  showDivergenceFromBaseBranch: arrowAndNumber
+  sidePanelWidth: 0.25
+
+git:
+  # Cycle with `|`.
+  diffRenderers:
+    - name: delta
+      command: delta --{{colorScheme}} --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    - name: delta side-by-side
+      command: delta --{{colorScheme}} --paging=never --side-by-side --width={{width}}
+    - name: difftastic
+      type: extDiff
+      command: difft --color=always --background={{colorScheme}} --context={{diffContext}}
+
+os:
+  editPreset: nvim
+
+customCommands:
+  # o2 worktree workspaces hold several repos side by side; show all of their
+  # diffs at once (see ~/.local/bin/o2lg).
+  - key: <ctrl+a>
+    context: global
+    description: o2lg - diff every repo in this workspace
+    command: o2lg diff
+    output: terminal

@@ -71,7 +71,12 @@ ZSH_THEME="gentoo" # set by `omz`
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git z argocd rust command-not-found zsh-autosuggestions zsh-syntax-highlighting)
- 
+
+# Add custom completions before oh-my-zsh runs its single compinit.
+fpath+=~/.zfunc
+# Skip compaudit's permission scan of every fpath dir on each startup.
+ZSH_DISABLE_COMPFIX=true
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -104,9 +109,22 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 
 export NVM_DIR="$HOME/.nvm"
 export EDITOR='nvim'
-# Load nvm from Homebrew location
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+# Lazy-load nvm (~200ms): put the default node on PATH directly; nvm.sh loads on first `nvm` call.
+_nvm_default=( $NVM_DIR/versions/node/v${$(<$NVM_DIR/alias/default 2>/dev/null)#v}(|.*)(Nn/On[1]) )
+if [[ -n $_nvm_default ]]; then
+  export PATH="$_nvm_default/bin:$PATH"
+  nvm() {
+    unfunction nvm
+    \. /opt/homebrew/opt/nvm/nvm.sh
+    \. /opt/homebrew/opt/nvm/etc/bash_completion.d/nvm
+    nvm "$@"
+  }
+else
+  # Default alias is not a plain version (e.g. lts/*): load nvm eagerly.
+  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
+  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+fi
+unset _nvm_default
 source <(fzf --zsh)
 
 export O2_PATH="../openobserve"
@@ -228,6 +246,28 @@ function prr() {
 {{end}}')
 }
 
+# List URLs of open PRs you authored or are assigned to, across all repos
+# Open them: myprs | xargs open -a Vivaldi
+function myprs() {
+  { gh search prs --author=@me --state=open --json url --jq '.[].url'
+    gh search prs --assignee=@me --state=open --json url --jq '.[].url'; } | sort -u
+}
+
+# Toggle webcam gaze -> herdr pane focus (~/playground/gaze). Extra args go to `gaze-herdr run`, e.g. `gaze --dwell 0.8`.
+# Log: ~/.cache/gaze-herdr/run.log
+function gaze() {
+  local dir=~/.cache/gaze-herdr
+  local pid=$(cat $dir/run.pid 2>/dev/null)
+  if [[ -n $pid ]] && ps -p $pid -o command= 2>/dev/null | grep -q 'gaze-herdr run'; then
+    kill $pid && rm -f $dir/run.pid && echo "gaze: stopped"
+  else
+    mkdir -p $dir
+    ~/playground/gaze/.venv/bin/gaze-herdr run "$@" >$dir/run.log 2>&1 &!
+    echo $! >$dir/run.pid
+    echo "gaze: started (pid $!, log $dir/run.log)"
+  fi
+}
+
 # Created by `pipx` on 2025-03-19 04:24:54
 export PATH="$PATH:/Users/uddhav/.local/bin"
 
@@ -257,8 +297,6 @@ alias oc="opencode"
 
 # Machine-local secrets (untracked)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
-
-fpath+=~/.zfunc; autoload -Uz compinit; compinit
 
 # ─── OTel Demo Trace Destinations ───────────────────────────────
 OTEL_CONFIG="$HOME/projects/opentelemetry-demo/src/otel-collector/otelcol-config-extras.yml"

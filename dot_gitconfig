@@ -1,0 +1,10 @@
+[user]
+	email = uddhav@openobserve.ai
+	name = udev
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[difftool "difftastic"]
+	cmd = difft \"$LOCAL\" \"$REMOTE\"
