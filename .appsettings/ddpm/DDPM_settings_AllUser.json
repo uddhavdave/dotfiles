@@ -1,0 +1,646 @@
+{
+  "Version" : "1.0",
+  "DEFAULTS" : {
+    "USBKVM" : {
+      "srcUps" : {
+
+      },
+      "NickName" : [
+
+      ],
+      "pxp" : ""
+    },
+    "EA_Overlap" : true,
+    "Last_Used_KVM" : "None",
+    "Default_MinReplyDelay" : 1000,
+    "Network_KVM" : {
+      "Wizard_Runed" : false,
+      "Last_Setup" : "None"
+    },
+    "serviceTag" : {
+      "Auto_Mode_Enable" : true,
+      "Auto_Mode_State" : false,
+      "Color_management_auto_apply_ICM" : true,
+      "Shortcuts" : {
+        "Snapping_Effect" : "None",
+        "EA_MRU" : "None"
+      },
+      "EA_MRU_UltraDefault" : [
+        0,
+        1,
+        2,
+        3,
+        7
+      ],
+      "MinReplyDelay" : 1000,
+      "Powernap" : 2,
+      "EAM_Profile_SelectID" : -1,
+      "PowernapSwitch" : false,
+      "MemorizedEA" : {
+        "-1" : [
+          0
+        ]
+      },
+      "Auto_Mode_App" : [
+        {
+          "\/Applications\/Safari.app" : "00"
+        },
+        {
+          "\/System\/Applications\/Utilities\/Terminal.app" : "00"
+        }
+      ],
+      "Active_EA" : -1,
+      "Custom_EA_Name" : [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "EA_Recomment_Default" : [
+        19,
+        21,
+        22,
+        25,
+        40
+      ],
+      "EA_Favorites" : [
+        -1
+      ],
+      "Color_management" : true,
+      "Active_Custom_EA" : 0,
+      "EA_MRU_Default" : [
+        0,
+        1,
+        2,
+        3,
+        7
+      ],
+      "IM_Shortcut_Preference" : {
+        "Favorite_Input" : null,
+        "Switch_Input1" : null,
+        "Switch_Input2" : null
+      },
+      "Audio_Volume_Before_Mute" : -1,
+      "IM_Shortcuts" : {
+        "Favorite_Input_Key" : "None",
+        "Underscan" : "None",
+        "Switch_Input" : "None",
+        "Toggle_Input" : "None",
+        "Switch_BetweenPC" : "None",
+        "PIP_Positioning" : "None",
+        "PBP_ZoomIn" : "None",
+        "Video_Switch" : "None",
+        "USB_Switch" : "None"
+      },
+      "EAM_Profiles" : [
+
+      ],
+      "Auto_Mode_Preset" : {
+        "Safari" : "00",
+        "Calendar" : "00",
+        "Notes" : "00"
+      },
+      "Auto_Restored" : {
+
+      },
+      "EA_Recent" : [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8,
+        13,
+        5,
+        6,
+        9,
+        10
+      ],
+      "Schedule" : {
+        "isSync" : false,
+        "isOn" : false,
+        "schedule1" : {
+          "startTime" : "8:00 AM",
+          "brightness" : -1,
+          "contrast" : -1,
+          "luminance" : -1,
+          "presetName" : "Day",
+          "duration" : -1
+        },
+        "schedule2" : {
+          "startTime" : "5:00 PM",
+          "brightness" : -1,
+          "contrast" : -1,
+          "luminance" : -1,
+          "presetName" : "Night",
+          "duration" : -1
+        }
+      },
+      "EA_MRU_Index" : 0,
+      "SetupPowerNap" : false,
+      "Saved_Window" : {
+
+      },
+      "VCPs" : {
+        "0xE9" : -1,
+        "0x60" : -1,
+        "0xE8" : -1,
+        "0x12" : -1,
+        "0xE7" : -1,
+        "0xEE" : -1,
+        "0x10" : -1,
+        "0x62" : -1,
+        "0x69" : -1
+      },
+      "Custom_EA" : [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Attached_PresetMode" : {
+        "Mode" : [
+          70,
+          70
+        ]
+      },
+      "EAM_Profile_example" : {
+        "ID" : -1,
+        "Auto" : false,
+        "AutoStartTime" : "00:00 PM",
+        "StartUpLaunch" : false
+      }
+    },
+    "recentConnectionType" : "",
+    "Auto_Switch" : false,
+    "USBKVMWizardSetupFinish" : false,
+    "PreUSBIdx" : -1,
+    "IM_Nickname" : {
+      "port" : ""
+    },
+    "ScreenNumber" : 0
+  },
+  "DDPM_settings" : {
+    "Auto_Restored" : false,
+    "ISPDownloaded" : {
+
+    },
+    "EA_Span" : false,
+    "Modified_By_Console" : false,
+    "CLI_SW_Update_Info" : {
+      "CLI_DDPM" : {
+        "CLI_SW_DownloadPath" : [
+
+        ],
+        "CLI_RunTime" : 0,
+        "CLI_SW_Notify" : [
+
+        ],
+        "CLI_SW_ForcePart" : [
+
+        ],
+        "CLI_SW_StatePart" : [
+
+        ]
+      }
+    },
+    "UIForceUpdate" : {
+      "promptTimes" : 0,
+      "software" : {
+
+      },
+      "webcamPromptTimes" : 0,
+      "monitorPromptTimes" : 0
+    },
+    "RTK_Chip_List" : {
+      "U4025QW" : "YES"
+    },
+    "QA_Mode" : false,
+    "Color_management" : true,
+    "Auto_Launch" : 1,
+    "INS_DisableCA" : "none",
+    "Schedule" : {
+      "BrMonitor" : {
+        "isSync" : false,
+        "isOn" : false,
+        "schedule1" : {
+          "startTime" : "8:00 AM",
+          "brightness" : -1,
+          "contrast" : -1,
+          "presetName" : "Day",
+          "duration" : -1
+        },
+        "schedule2" : {
+          "startTime" : "5:00 PM",
+          "brightness" : -1,
+          "contrast" : -1,
+          "presetName" : "Night",
+          "duration" : -1
+        }
+      },
+      "DefaultMonitor" : {
+        "isSync" : false,
+        "isOn" : false,
+        "schedule1" : {
+          "startTime" : "8:00 AM",
+          "luminance" : -1,
+          "presetName" : "Day",
+          "duration" : -1
+        },
+        "schedule2" : {
+          "startTime" : "5:00 PM",
+          "luminance" : -1,
+          "presetName" : "Night",
+          "duration" : -1
+        }
+      }
+    },
+    "Network_KVM" : {
+      "Add_PC_Hint_Showed" : false,
+      "Preferred_Network" : "",
+      "Auto_Start" : false,
+      "Local_ID" : "",
+      "Recent_Clusters" : [
+
+      ]
+    },
+    "Live_Update" : false,
+    "Last_Active_Monitor" : "",
+    "Command_Line_Log" : "None",
+    "Console_Start" : false,
+    "DDCSet" : false,
+    "Color_management_icc_json_download_date" : "2023-03-05 00:00:00",
+    "EA_setting" : {
+      "SpanMode_layoutIndex" : -1,
+      "EA_DDPMv2_Customize_recs_sample" : {
+        "NickName" : "MyFirstCusRec",
+        "Overlapped" : false,
+        "Rec_ratio" : [
+          [
+            0,
+            0,
+            0.5,
+            0.33333000000000002
+          ],
+          [
+            0,
+            0.33333000000000002,
+            0.5,
+            0.33333000000000002
+          ],
+          [
+            0,
+            0.66666999999999998,
+            0.5,
+            0.33333000000000002
+          ],
+          [
+            0.5,
+            0.66666999999999998,
+            0.5,
+            0.33333000000000002
+          ],
+          [
+            0.5,
+            0,
+            0.5,
+            0.66666999999999998
+          ]
+        ]
+      },
+      "EA_DDPMv2_Customize_recs" : {
+
+      },
+      "EAM_Profiles" : [
+
+      ],
+      "EAM_Profile_example" : {
+        "ID" : -1,
+        "Name" : "Profile 1",
+        "Layout" : -1,
+        "AppInfos" : [
+
+        ]
+      },
+      "EA_DDPMv2_Customize_start_index" : 1000,
+      "EA_DDPMv2_Customize_MRU" : [
+
+      ],
+      "MaxEasyMemoryLayoutUsed" : 2
+    },
+    "CLI_FW_Update_Info" : {
+      "CLI_Display" : {
+        "CLI_FW_Notify" : [
+
+        ],
+        "CLI_RunTime" : 0,
+        "CLI_FW_DownloadPath" : [
+
+        ]
+      },
+      "CLI_Webcam" : {
+        "CLI_FW_Notify" : [
+
+        ],
+        "CLI_RunTime" : 0,
+        "CLI_FW_DownloadPath" : [
+
+        ]
+      }
+    },
+    "Rescan" : false,
+    "isFirstLaunchDDPM" : true,
+    "EA_sideBySideWithoutGap" : true,
+    "EA_DDPMv2" : [
+      -1,
+      -1
+    ],
+    "CLI_registry_with_ServiceTag" : [
+
+    ],
+    "Onscreen_Notification" : true,
+    "preferLanguage" : "prefer",
+    "Lock_Update" : false,
+    "Enable_Notification" : true,
+    "isFirstinstall" : false,
+    "Active_Monitor_Idx" : 1,
+    "SourceLocation" : {
+      "url" : "",
+      "enabled" : false
+    },
+    "AutoImportSettings" : {
+
+    },
+    "EAM_ownerName_exception" : {
+      "wpsoffice" : "WPS Office"
+    },
+    "UsbPassthroughFirst" : false,
+    "EA_Shiftkey" : false,
+    "ImportPermission" : true,
+    "EA_Application_Window_Snap" : false,
+    "Supported_List" : [
+      "U4025QW"
+    ],
+    "Diagnostic_Mode" : false,
+    "OTANextCheckTime" : "",
+    "Shortcuts" : {
+      "EAShortcut_Left" : "Ctrl + Opt + ←",
+      "EAShortcut_BotRight" : "Ctrl + Opt + K",
+      "EAShortcut_TopRight" : "Ctrl + Opt + I",
+      "Open_FullUI" : "Ctrl + Shift + M",
+      "EAShortcut_Down" : "Ctrl + Opt + ↓",
+      "EAShortcut_TopLeft" : "Ctrl + Opt + U",
+      "Open_UI" : "Ctrl + Shift + D",
+      "EAShortcut_BotLeft" : "Ctrl + Opt + J",
+      "Dark_Stablizer" : "None",
+      "EAShortcut_Right" : "Ctrl + Opt + →",
+      "EAShortcut_Up" : "Ctrl + Opt + ↑"
+    },
+    "Color_management_auto_apply_ICM" : true,
+    "Enabled_Live_Update" : true,
+    "Matrix_Control" : {
+
+    },
+    "EA_X_By_Y_23" : "2*3",
+    "AutoImportCheck" : {
+
+    },
+    "OTAPrompt" : {
+
+    },
+    "EA_X_By_Y_34" : "3*4",
+    "Lock_Rotate" : false,
+    "Color_management_icc_json_remote_status" : "20261219",
+    "ImportSettingsAtMainThread" : {
+
+    },
+    "CLI_registry" : [
+
+    ],
+    "Enabled_Auto_Launch" : true,
+    "Queue_Command" : {
+
+    }
+  },
+  "DEL43.3333394C.U4025QW.G7HNF34" : {
+    "USBKVM" : {
+      "srcUps" : {
+
+      },
+      "NickName" : [
+
+      ],
+      "pxp" : ""
+    },
+    "EA_Overlap" : true,
+    "Last_Used_KVM" : "None",
+    "Default_MinReplyDelay" : 50,
+    "Network_KVM" : {
+      "Wizard_Runed" : false,
+      "Last_Setup" : "None"
+    },
+    "recentConnectionType" : "",
+    "Auto_Switch" : false,
+    "USBKVMWizardSetupFinish" : false,
+    "PreUSBIdx" : 0,
+    "G7HNF34" : {
+      "Auto_Mode_Enable" : true,
+      "Auto_Mode_State" : false,
+      "Color_management_auto_apply_ICM" : true,
+      "Shortcuts" : {
+        "Snapping_Effect" : "None",
+        "EA_MRU" : "None"
+      },
+      "EA_MRU_UltraDefault" : [
+        0,
+        1,
+        2,
+        3,
+        7
+      ],
+      "MinReplyDelay" : 50,
+      "Powernap" : 2,
+      "EAM_Profile_SelectID" : -1,
+      "PowernapSwitch" : false,
+      "Skvm_Shortcuts" : {
+
+      },
+      "Personalize" : {
+        "Default" : [
+          "Brightness \/ Contrast",
+          "Color",
+          "Display",
+          "Easy Arrange",
+          "Webcam",
+          "KVM"
+        ],
+        "Launcher" : [
+          "Brightness \/ Contrast",
+          "Color",
+          "Display",
+          "Easy Arrange",
+          "Webcam",
+          "KVM"
+        ]
+      },
+      "MemorizedEA" : {
+        "-1" : [
+          0
+        ]
+      },
+      "Auto_Mode_App" : [
+        {
+          "\/Applications\/Safari.app" : "00"
+        },
+        {
+          "\/System\/Applications\/Utilities\/Terminal.app" : "00"
+        }
+      ],
+      "Active_EA" : -1,
+      "Custom_EA_Name" : [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "EA_Recomment_Default" : [
+        19,
+        21,
+        22,
+        25,
+        40
+      ],
+      "EA_Favorites" : [
+        -1
+      ],
+      "EA_MRU" : [
+        0,
+        1,
+        2,
+        3,
+        7
+      ],
+      "BrCr_Shortcuts" : {
+        "BrightnessMinus" : "F1",
+        "BrightnessAdd" : "F2"
+      },
+      "Color_management" : true,
+      "Active_Custom_EA" : 0,
+      "EA_MRU_Default" : [
+        0,
+        1,
+        2,
+        3,
+        7
+      ],
+      "IM_Shortcut_Preference" : {
+        "Favorite_Input" : null,
+        "Switch_Input1" : null,
+        "Switch_Input2" : null
+      },
+      "Audio_Volume_Before_Mute" : -1,
+      "IM_Shortcuts" : {
+        "Favorite_Input_Key" : "None",
+        "Underscan" : "None",
+        "Switch_Input" : "None",
+        "Toggle_Input" : "None",
+        "Switch_BetweenPC" : "None",
+        "PIP_Positioning" : "None",
+        "PBP_ZoomIn" : "None",
+        "Video_Switch" : "None",
+        "USB_Switch" : "None"
+      },
+      "EAM_Profiles" : [
+
+      ],
+      "ScreenNumber" : 2,
+      "Auto_Mode_Preset" : {
+        "Safari" : "00",
+        "Calendar" : "00",
+        "Notes" : "00"
+      },
+      "Auto_Restored" : {
+
+      },
+      "EA_Recent" : [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8,
+        13,
+        5,
+        6,
+        9,
+        10
+      ],
+      "Schedule" : {
+        "isSync" : false,
+        "isOn" : false,
+        "schedule1" : {
+          "startTime" : "8:00 AM",
+          "brightness" : -1,
+          "contrast" : -1,
+          "luminance" : -1,
+          "presetName" : "Day",
+          "duration" : -1
+        },
+        "schedule2" : {
+          "startTime" : "5:00 PM",
+          "brightness" : -1,
+          "contrast" : -1,
+          "luminance" : -1,
+          "presetName" : "Night",
+          "duration" : -1
+        }
+      },
+      "EA_MRU_Index" : 0,
+      "SetupPowerNap" : false,
+      "Saved_Window" : {
+
+      },
+      "VCPs" : {
+        "0xE9" : -1,
+        "0x60" : -1,
+        "0xE8" : -1,
+        "0x12" : -1,
+        "0xE7" : -1,
+        "0xEE" : -1,
+        "0x10" : 95,
+        "0x62" : -1,
+        "0x69" : -1
+      },
+      "Custom_EA" : [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Attached_PresetMode" : {
+        "Mode" : [
+          70,
+          70
+        ]
+      },
+      "Audio_Shortcuts" : {
+        "AudioVolumeUp" : "F12",
+        "AudioVolumeDown" : "F11"
+      },
+      "EAM_Profile_example" : {
+        "ID" : -1,
+        "Auto" : false,
+        "AutoStartTime" : "00:00 PM",
+        "StartUpLaunch" : false
+      }
+    },
+    "IM_Nickname" : {
+      "port" : ""
+    },
+    "ScreenNumber" : 0
+  }
+}

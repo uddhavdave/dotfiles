@@ -1,0 +1,5 @@
+. "$HOME/.cargo/env"
+# herdr lives here; .zshrc is not read by non-interactive SSH commands (herdr mobile / --remote).
+export PATH="$HOME/.local/bin:$PATH"
+# omp turns inline images off inside herdr panes unless forced; herdr forwards Kitty graphics to Ghostty.
+if [[ -n ${HERDR_PANE_ID-} ]]; then export PI_FORCE_IMAGE_PROTOCOL=${PI_FORCE_IMAGE_PROTOCOL:-kitty}; fi

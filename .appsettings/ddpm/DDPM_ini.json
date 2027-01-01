@@ -1,0 +1,17 @@
+{
+    "RunOnce" : {
+        "Version" : 4,
+        "DELA0F2" : {
+            "-SetBrightnessLevel" : 11,
+            "-SetContrastLevel" : 99
+        }
+    },
+    "Run" : {
+        "DELA11D" : {
+            "-SetBrightnessLevel" : 170
+        },
+        "DELA17A" : {
+            "-SetBrightnessLevel" : 20
+        }
+    }
+}

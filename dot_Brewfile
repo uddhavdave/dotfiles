@@ -119,6 +119,8 @@ cask "claude-code"
 cask "cloudflare-warp"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
+# Monitors and peripherals manager
+cask "ddpm"
 # Virtual monitor for screen sharing
 cask "deskpad"
 # Voice and text chat software

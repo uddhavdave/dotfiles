@@ -1,0 +1,24 @@
+#!/bin/bash
+# BetterDisplay settings. Re-runs when the saved plist changes:
+#   {{ include ".appsettings/betterdisplay/pro.betterdisplay.BetterDisplay.plist" | sha256sum }}
+# The saved plist has the Paddle license and Sparkle updater keys stripped; keys already on this
+# machine that the saved plist lacks (such as an activated license) are kept.
+set -euo pipefail
+
+domain=pro.betterdisplay.BetterDisplay
+saved={{ .chezmoi.sourceDir | quote }}/.appsettings/betterdisplay/$domain.plist
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# BetterDisplay writes its preferences back on quit, so stop it first.
+osascript -e 'quit app "BetterDisplay"' >/dev/null 2>&1 || true
+pkill -x BetterDisplay 2>/dev/null || true
+
+cp "$saved" "$tmp/new.plist"
+if defaults export "$domain" "$tmp/current.plist" 2>/dev/null; then
+  # Merge skips keys that already exist, so saved values win and local-only keys are added.
+  /usr/libexec/PlistBuddy -c "Merge $tmp/current.plist" "$tmp/new.plist" >/dev/null 2>&1
+fi
+defaults import "$domain" "$tmp/new.plist"
+
+[ -d /Applications/BetterDisplay.app ] && open -a BetterDisplay

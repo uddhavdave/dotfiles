@@ -1,0 +1,12 @@
+#!/bin/bash
+# Re-runs whenever the Brewfile changes. Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
+set -uo pipefail
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+# cargo entries need the rustup toolchain from run_once_before_10-install-rustup.sh.
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# Keep going on failure (e.g. `mas` needs an App Store sign-in) so the node/bun steps still run.
+if ! brew bundle install --file="$HOME/.Brewfile"; then
+  echo "brew bundle: some entries failed; fix them and re-run: brew bundle --file=~/.Brewfile" >&2
+fi

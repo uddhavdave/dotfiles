@@ -1,0 +1,31 @@
+#!/bin/bash
+# Dell Display and Peripheral Manager settings (cask "ddpm" installs into /Applications/DDPM).
+# Re-runs when the saved settings change:
+#   {{ include ".appsettings/ddpm/DDPM_settings_AllUser.json" | sha256sum }}
+#   {{ include ".appsettings/ddpm/DDPM_ini.json" | sha256sum }}
+# Not restored on purpose: DDPM_NetworkKVM_AppSettings.json and /Applications/DDPM/.ssh hold
+# this machine's Network KVM client ID and pairing keys; pair the new Mac from DDPM instead.
+set -euo pipefail
+
+dest=/Applications/DDPM
+src={{ .chezmoi.sourceDir | quote }}/.appsettings/ddpm
+
+if [ ! -d "$dest" ]; then
+  echo "DDPM is not installed ($dest missing); run: brew install --cask ddpm, then chezmoi apply" >&2
+  exit 1
+fi
+
+# DDPM writes its settings back on quit, so stop it before replacing them.
+osascript -e 'quit app "DDPM"' >/dev/null 2>&1 || true
+pkill -x DDPM 2>/dev/null || true
+
+for f in DDPM_settings_AllUser.json DDPM_ini.json; do
+  if [ -w "$dest" ] || [ -w "$dest/$f" ]; then
+    cp "$src/$f" "$dest/$f"
+  else
+    sudo cp "$src/$f" "$dest/$f"
+    sudo chmod 666 "$dest/$f"
+  fi
+done
+
+open "$dest/DDPM.app"
