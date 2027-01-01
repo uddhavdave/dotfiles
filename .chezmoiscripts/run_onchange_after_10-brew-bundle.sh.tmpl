@@ -2,6 +2,11 @@
 # Re-runs whenever the Brewfile changes. Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
 set -uo pipefail
 
+# Fail (so chezmoi retries next apply) instead of recording this step as done without Homebrew.
+if [ ! -x /opt/homebrew/bin/brew ]; then
+  echo "Homebrew is not installed; install it, then re-run: chezmoi apply" >&2
+  exit 1
+fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 # cargo entries need the rustup toolchain from run_once_before_10-install-rustup.sh.
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
